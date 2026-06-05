@@ -1,0 +1,118 @@
+/* =====================================================
+   Pure Filtered — water-blue theme layered on the
+   Solar Incentives token base (tokens.css).
+   Keeps the DS structure (Geist + Playfair italic, navy
+   text, soft navy-tinted shadows, generous rhythm) but
+   swaps the solar-green accent for a clean water-blue.
+   ===================================================== */
+
+:root {
+  /* Water-blue accent family (replaces solar green) */
+  --water-50:  #f0f9ff;
+  --water-100: #e0f2fe;
+  --water-200: #bae6fd;
+  --water-300: #7dd3fc;
+  --water-400: #38bdf8;
+  --water-500: #0ea5e9;   /* primary accent */
+  --water-600: #0284c7;
+  --water-700: #0369a1;
+  --water-800: #075985;
+
+  /* Default accent wiring — App overrides these on its root via Tweaks */
+  --accent:        var(--water-500);
+  --accent-hover:  var(--water-600);
+  --accent-press:  var(--water-700);
+  --accent-soft:   rgba(14, 165, 233, 0.10);
+  --accent-soft-2: rgba(14, 165, 233, 0.18);
+  --accent-glow:   rgba(14, 165, 233, 0.30);
+  --accent-on:     #ffffff;
+
+  /* Cards & buttons keep DS radii; declare working aliases */
+  --card-radius: 24px;
+  --btn-radius: 14px;
+}
+
+/* ---- Page reset ---- */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font-sans);
+  color: var(--fg-1);
+  background: var(--bg-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+button { font-family: inherit; }
+
+/* lucide icons inherit current size cleanly */
+[data-lucide] { stroke-width: 2; }
+
+/* ---- shared utility ---- */
+.pf-container { max-width: var(--container-max); margin: 0 auto; padding-inline: clamp(20px, 5vw, 40px); }
+.pf-accent-text { color: var(--accent); }
+
+/* italic accent in headings — Playfair */
+.pf-em {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* ---- motion ---- */
+@keyframes pf-fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+/* transform-only entrance — never gates visibility on the animation engine */
+@keyframes pf-step-in {
+  from { transform: translateY(8px); }
+  to   { transform: translateY(0); }
+}
+@keyframes pf-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes pf-pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
+  50%      { box-shadow: 0 0 0 6px rgba(14,165,233,0); }
+}
+@keyframes pf-drift {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(3%, -4%) scale(1.06); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+@keyframes pf-shimmer {
+  0% { background-position: -180% 0; }
+  100% { background-position: 180% 0; }
+}
+
+.pf-reveal { opacity: 0; }
+.pf-reveal.pf-in { opacity: 1; animation: pf-step-in 640ms var(--ease-out); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-reveal, .pf-reveal.pf-in { animation: none !important; opacity: 1 !important; }
+  .pf-blob { animation: none !important; }
+}
+
+/* ---- hero gradient field ---- */
+.pf-hero-field { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.pf-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.6;
+  animation: pf-drift 18s var(--ease-in-out) infinite;
+}
+
+/* ---- focus ring ---- */
+.pf-focusable:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-soft-2);
+}
+
+/* ---- scrollbar-friendly ---- */
+::selection { background: var(--accent-soft-2); }
